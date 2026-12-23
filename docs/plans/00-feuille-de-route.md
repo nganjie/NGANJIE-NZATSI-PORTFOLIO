@@ -18,6 +18,7 @@ Chaque étape a son plan détaillé. Une étape ne commence que lorsque ses pré
 | 12 | [Admin : messages et paramètres](12-admin-messages-et-parametres.md) | 06, 07 | — | Terminé |
 | 13 | [Référencement, performance, accessibilité](13-seo-performance-accessibilite.md) | 04, 05 | — | Terminé |
 | 14 | [Déploiement](14-deploiement.md) | toutes | Q2, Q3 | En cours : tout est prêt sauf le domaine et le serveur |
+| 15 | [Serveur MCP (administration par IA)](15-serveur-mcp.md) | 08 à 12 | — | Terminé |
 
 Fin de la **V1** = étapes 01 à 14 terminées. **État au 2026-10-05 : étapes 01 à 13 terminées, 14 prête à exécuter dès que le domaine et l'hébergement sont choisis.**
 

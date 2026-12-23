@@ -131,7 +131,17 @@ Sauvegarde de la base :
 docker exec db sh -c 'mysqldump -uportfolio -p"$MOT_DE_PASSE" portfolio' > portfolio-$(date +%F).sql
 ```
 
-Les médias envoyés sont dans le volume Docker `portfolio_media` : à inclure dans les sauvegardes.
+Les médias envoyés sont dans le volume Docker `portfolio_media` : à inclure dans les sauvegardes. Les clés OAuth du serveur MCP sont dans `portfolio_oauth` : si elles sont perdues, les assistants connectés doivent simplement se reconnecter.
+
+## Administration par IA (serveur MCP)
+
+Un assistant IA peut gérer tout le portfolio en conversation via le serveur MCP `https://<domaine>/mcp` : profil, projets, sections, messages, images, paramètres. Chaque action est inscrite dans le journal de **Admin › Accès IA** et peut être annulée.
+
+- **Claude.ai / Claude Desktop / mobile** : Paramètres → Connecteurs → Ajouter un connecteur personnalisé → coller l'adresse, se connecter à l'admin, cliquer sur « Autoriser ».
+- **Claude Code** : créer un jeton dans **Accès IA** (ou `php artisan mcp:token`), puis
+  `claude mcp add --transport http portfolio https://<domaine>/mcp --header "Authorization: Bearer <jeton>"`.
+
+Les clés OAuth sont créées au premier démarrage (dossier `storage/oauth`, volume Docker `portfolio_oauth`) ; en local sans Docker : `php artisan passport:keys`. Détails : [docs/specs/mcp.md](docs/specs/mcp.md).
 
 ## Commandes utiles
 
@@ -143,6 +153,7 @@ Les médias envoyés sont dans le volume Docker `portfolio_media` : à inclure d
 | `php artisan admin:create` | Créer l'administrateur ou changer son mot de passe |
 | `php artisan messages:purge` | Effacer les messages supprimés depuis plus de 30 jours (planifié chaque nuit) |
 | `php artisan db:seed` | Recharger le contenu initial (ne crée pas de doublons) |
+| `php artisan mcp:token "Nom"` | Créer un jeton pour connecter un assistant IA au serveur MCP |
 
 ## Organisation du code
 

@@ -25,6 +25,7 @@ x-app: &app
   volumes:
     - media:/var/www/html/storage/app/public
     - logs:/var/www/html/storage/logs
+    - oauth:/var/www/html/storage/oauth
   networks:
     - portfolio
     - mikrotikreseau
@@ -87,3 +88,4 @@ volumes:
   logs:
   caddy-data:
   caddy-config:
+  oauth:

@@ -3,6 +3,11 @@
 set -e
 
 if [ "${RUN_MIGRATIONS:-false}" = "true" ]; then
+    # Clés de signature OAuth du serveur MCP, conservées dans le volume « oauth ».
+    if [ ! -f storage/oauth/oauth-private.key ]; then
+        php artisan passport:keys --force
+    fi
+
     # La base de données est un conteneur externe : on l'attend (2 minutes au plus).
     attempt=1
     until php artisan migrate --force; do

@@ -11,6 +11,8 @@
     "require": {
         "php": "^8.3",
         "laravel/framework": "^13.17",
+        "laravel/mcp": "^1.4",
+        "laravel/passport": "^13.14",
         "laravel/tinker": "^3.0",
         "livewire/livewire": "^4.4",
         "spatie/laravel-medialibrary": "^11.23",
@@ -49,6 +51,7 @@
             "@php -r \"file_exists('.env') || copy('.env.example', '.env');\"",
             "@php artisan key:generate",
             "@php artisan migrate --force",
+            "@php -r \"file_exists('storage/oauth/oauth-private.key') || passthru('php artisan passport:keys');\"",
             "npm install --ignore-scripts",
             "npm run build"
         ],
@@ -90,7 +93,7 @@
         "sort-packages": true,
         "allow-plugins": {
             "pestphp/pest-plugin": true,
-            "php-http/discovery": true
+            "php-http/discovery": false
         }
     },
     "minimum-stability": "stable",

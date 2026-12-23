@@ -38,6 +38,7 @@
                         <x-admin.nav-item route="admin.messages" :badge="$unreadMessages">Messages</x-admin.nav-item>
                         <x-admin.nav-item route="admin.media">Médias</x-admin.nav-item>
                         <x-admin.nav-item route="admin.settings">Paramètres</x-admin.nav-item>
+                        <x-admin.nav-item route="admin.ai-access">Accès IA</x-admin.nav-item>
                     </ul>
                 </nav>
 

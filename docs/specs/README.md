@@ -13,6 +13,7 @@
 | [medias.md](medias.md) | Envoi, compression et déclinaisons des images, CV |
 | [bilingue.md](bilingue.md) | Préparation FR/EN dès la V1 |
 | [securite.md](securite.md) | Authentification, autorisations, protections |
+| [mcp.md](mcp.md) | Serveur MCP : connexion des assistants IA, outils, sécurité |
 | [seo-performance-accessibilite.md](seo-performance-accessibilite.md) | Référencement, vitesse, accessibilité |
 | [donnees-initiales.md](donnees-initiales.md) | Contenu du seed |
 | [recherche-projets.md](recherche-projets.md) | Ce que disent le CV et la recherche web sur chaque projet |

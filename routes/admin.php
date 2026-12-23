@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Admin\AuthController;
 use App\Http\Controllers\Admin\PasswordResetController;
+use App\Livewire\Admin\AiAccess;
 use App\Livewire\Admin\Dashboard;
 use App\Livewire\Admin\Experiences;
 use App\Livewire\Admin\MediaLibrary;
@@ -40,4 +41,5 @@ Route::middleware('auth')->group(function () {
     Route::livewire('/messages', Messages::class)->name('messages');
     Route::livewire('/medias', MediaLibrary::class)->name('media');
     Route::livewire('/parametres', SettingsForm::class)->name('settings');
+    Route::livewire('/acces-ia', AiAccess::class)->name('ai-access');
 });

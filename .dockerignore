@@ -17,3 +17,4 @@ bootstrap/cache/*.php
 !.env.example
 !.env.production.example
 backups
+storage/oauth/*.key

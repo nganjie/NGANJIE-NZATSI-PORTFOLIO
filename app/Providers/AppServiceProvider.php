@@ -16,6 +16,8 @@ use Illuminate\Support\Facades\URL;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Validation\Rules\Password;
+use Laravel\Mcp\Server\Registrar;
+use Laravel\Passport\Passport;
 use Spatie\Translatable\Facades\Translatable;
 
 class AppServiceProvider extends ServiceProvider
@@ -25,7 +27,7 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        //
+        Passport::$deviceCodeGrantEnabled = false;
     }
 
     /**
@@ -53,7 +55,21 @@ class AppServiceProvider extends ServiceProvider
             ->salutation('Nganjie Nzatsi — portfolio'));
 
         $this->configureRateLimiting();
+        $this->configurePassport();
         $this->shareViewData();
+    }
+
+    /**
+     * OAuth server used by AI clients to connect to the MCP server (/mcp).
+     */
+    private function configurePassport(): void
+    {
+        Passport::loadKeysFrom(storage_path('oauth'));
+        Passport::tokensCan([Registrar::OAUTH_SCOPE => 'Administrer le portfolio']);
+        Passport::authorizationView('mcp.authorize');
+        Passport::tokensExpireIn(now()->addDays(15));
+        Passport::refreshTokensExpireIn(now()->addDays(90));
+        Passport::personalAccessTokensExpireIn(now()->addYear());
     }
 
     private function configureRateLimiting(): void
@@ -64,6 +80,8 @@ class AppServiceProvider extends ServiceProvider
         ]);
 
         RateLimiter::for('admin-login', fn (Request $request) => Limit::perMinute(10)->by($request->ip()));
+
+        RateLimiter::for('mcp', fn (Request $request) => Limit::perMinute(120)->by('mcp:'.($request->user()?->getAuthIdentifier() ?? $request->ip())));
     }
 
     private function tooManyContactAttempts(): mixed
